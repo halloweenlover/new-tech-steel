@@ -1,94 +1,74 @@
-﻿"use client";
-import legacyCompany from "@/data/legacyCompany.json";
-import React from "react";
-import Image from "next/image";
+﻿import Image from "next/image";
+import Link from "next/link";
+import { FaArrowRight, FaBuilding, FaIndustry } from "react-icons/fa";
 
-const factoryData = [
+const locations = [
   {
-    id: "01",
-    name: "NewTech Steels Factory",
-    location: "G 482â€“483, Phase II, MG Road, Masuri, Ghaziabad 201015",
-    description: "Manufacturing and tank installation facilities.",
-    image: legacyCompany.factoryImage,
+    title: "Ghaziabad Factory",
+    address: "G 482–483, Phase II, MG Road, Masuri, Ghaziabad, Uttar Pradesh 201015",
+    icon: FaIndustry,
   },
   {
-    id: "02",
-    name: "NewTech Steels Office",
-    location: "8th Floor, Tower A, IThum Tower, Sector 62, Noida, U.P. 201309",
-    description: "Sales and project coordination for storage solutions.",
-    image: "https://cpimg.tistatic.com/09372477/b/4/Zinc-Aluminium-Water-Tank.jpg",
+    title: "Noida Office",
+    address: "816, 8th Floor, Tower A, IThum Tower, Sector 62, Noida, Uttar Pradesh 201309",
+    icon: FaBuilding,
   },
 ];
 
-const Factories = () => {
+export default function Team() {
   return (
-    <section className="py-24 bg-white text-gray-800">
-      <div className="container mx-auto px-6">
-        
-        {/* Header */}
-        <div className="max-w-4xl mb-20">
-          <h4 className="text-blue-600 font-bold tracking-[3px] uppercase text-xs mb-3">
-            Our Infrastructure
-          </h4>
-          <h2 className="text-5xl md:text-7xl font-black uppercase leading-[0.9] text-zinc-950">
-            Our Team & <br /> 
-            <span className="text-zinc-400">Facilities</span>
-          </h2>
+    <section aria-labelledby="team-heading" className="bg-slate-50 px-5 py-14 sm:px-8 lg:py-20">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <p className="mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-blue-600">
+              <span className="h-0.5 w-9 bg-blue-600" /> NewTech Steels
+            </p>
+            <h2 id="team-heading" className="text-3xl font-black uppercase tracking-tight text-[#0B2545] sm:text-4xl lg:text-5xl">
+              Our Team <span className="text-blue-600">&amp; Facilities</span>
+            </h2>
+          </div>
+          <Link href="/exhibition-events/" className="group inline-flex items-center gap-3 text-sm font-bold text-blue-700 hover:text-blue-900">
+            View exhibition photos
+            <FaArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
 
-        {/* Factories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-y-16 gap-x-12">
-          {factoryData.map((factory) => (
-            <div key={factory.id} className="group cursor-default">
-              
-              {/* Image Container */}
-              <div className="relative h-[350px] md:h-[450px] w-full overflow-hidden bg-zinc-100 mb-6">
-                <Image
-                  src={factory.image}
-                  alt={factory.name}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                {/* Number Overlay */}
-                <div className="absolute top-0 right-0 bg-blue-500 text-white font-black text-2xl px-4 py-2">
-                  {factory.id}
-                </div>
-              </div>
+        <div className="grid overflow-hidden rounded-2xl bg-[#0B2545] shadow-xl shadow-slate-900/10 lg:grid-cols-[1.3fr_1fr]">
+          <figure className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[480px]">
+            <Image
+              src="/wp-content/uploads/2024/04/20240301_131206-Medium.jpg"
+              alt="NewTech Steels team at the company exhibition booth beside a steel storage tank"
+              fill
+              sizes="(min-width: 1344px) 724px, (min-width: 1024px) 56vw, 100vw"
+              className="object-cover"
+            />
+          </figure>
 
-              {/* Info Content */}
-              <div className="flex flex-col border-b border-zinc-200 pb-8">
-                <div className="flex justify-between items-start mb-4">
+          <div className="flex flex-col justify-center px-6 py-8 text-white sm:px-10 sm:py-10 xl:px-14">
+            <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">Our locations</h3>
+            <p className="mt-3 text-sm leading-6 text-slate-300">
+              Talk to our Noida team about your storage needs or arrange a visit to our manufacturing facility in Ghaziabad.
+            </p>
+            <ul className="my-7 divide-y divide-white/15 border-y border-white/15">
+              {locations.map(({ title, address, icon: Icon }) => (
+                <li key={title} className="flex gap-4 py-5">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-blue-500/20 text-blue-300">
+                    <Icon size={20} aria-hidden="true" />
+                  </span>
                   <div>
-                    <h3 className="text-2xl font-black uppercase tracking-tight text-zinc-900 group-hover:text-blue-600 transition-colors">
-                      {factory.name}
-                    </h3>
-                    <p className="text-blue-600 font-bold text-xs uppercase tracking-widest mt-1">
-                      {factory.location}
-                    </p>
+                    <h4 className="text-lg font-bold">{title}</h4>
+                    <address className="mt-1 text-sm not-italic leading-6 text-slate-300">{address}</address>
                   </div>
-                </div>
-                
-                <p className="text-zinc-500 text-sm leading-relaxed max-w-md">
-                  {factory.description}
-                </p>
-              </div>
-            </div>
-          ))}
+                </li>
+              ))}
+            </ul>
+            <Link href="/contact/" className="inline-flex items-center justify-center gap-4 self-start rounded-lg bg-blue-600 px-6 py-3.5 text-sm font-bold transition-colors hover:bg-blue-700">
+              Request a factory visit <FaArrowRight aria-hidden="true" />
+            </Link>
+          </div>
         </div>
-
-        {/* Bottom Call to Action */}
-        <div className="mt-20 p-12 bg-zinc-950 text-white flex flex-col md:flex-row items-center justify-between gap-8">
-          <h3 className="text-3xl font-bold uppercase italic tracking-tighter">
-            Want to visit our <span className="text-blue-500 underline">facilities?</span>
-          </h3>
-          <button className="px-8 py-4 bg-blue-600 hover:bg-white hover:text-black transition-all font-bold uppercase text-sm tracking-widest">
-            Schedule a Factory Tour
-          </button>
-        </div>
-
       </div>
     </section>
   );
-};
-
-export default Factories;
+}

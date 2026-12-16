@@ -35,7 +35,7 @@ const lineFlow: Variants = {
   }
 };
 
-/* â”€â”€â”€ MOBILE VIEW â”€â”€â”€ */
+/* ─── MOBILE VIEW ─── */
 const VerticalTimeline = () => (
   <div className="relative space-y-12">
     <div className="absolute left-6 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-500 to-transparent" />
@@ -62,12 +62,12 @@ const VerticalTimeline = () => (
   </div>
 );
 
-/* â”€â”€â”€ DESKTOP VIEW â”€â”€â”€ */
+/* ─── DESKTOP VIEW ─── */
 const DesktopTimeline = () => {
   const pathData = "M 0 150 Q 150 50 300 150 T 600 150 T 900 150";
 
   return (
-    <div className="relative w-full min-h-[500px] flex items-center pt-15" pb-4>
+    <div className="relative w-full min-h-[500px] flex items-center pt-15">
       {/* Auto-flowing SVG Path */}
       <svg className="absolute w-full h-full overflow-visible" viewBox="0 0 900 300" fill="none">
         <path d={pathData} stroke="rgba(255,255,255,0.05)" strokeWidth="6" />
@@ -111,7 +111,7 @@ const DesktopTimeline = () => {
   );
 };
 
-/* â”€â”€â”€ MAIN COMPONENT â”€â”€â”€ */
+/* ─── MAIN COMPONENT ─── */
 const JourneyTimeline = () => {
   return (
     <section className="relative py-6 bg-[#0B2545] text-white overflow-hidden">
@@ -127,14 +127,14 @@ const JourneyTimeline = () => {
               whileInView={{ opacity: 1, y: 0 }}
               className="text-blue-500 font-bold tracking-[6px] uppercase text-sm mb-4"
             >
-              Our History
+              Our Process
             </motion.p>
             <motion.h2 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.85]"
+              className="text-4xl md:text-5xl font-black tracking-tighter leading-[0.85]"
             >
-              35 YEARS <br /> OF <span className="text-blue-500">GROWTH</span>
+              FROM PLAN <br /> TO <span className="text-blue-500">INSTALLATION</span>
             </motion.h2>
           </div>
           <motion.div 
@@ -142,7 +142,7 @@ const JourneyTimeline = () => {
             whileInView={{ opacity: 1 }}
             className="md:w-1/3 text-gray-400 text-lg border-l-4 border-blue-500 pl-6 py-2"
           >
-            Evolution from a local unit to a global powerhouse.
+            We plan your tank or silo around your site and storage needs, then build, inspect and install it.
           </motion.div>
         </div>
 

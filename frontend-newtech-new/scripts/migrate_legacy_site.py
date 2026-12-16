@@ -118,8 +118,8 @@ def media_fields(data):
 
 
 def main():
-    dump = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "u698971952_gry3T.sql"
-    archive = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "_public_html.zip"
+    dump = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "u698971952_gry3T.sql"
+    archive = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT.parent / "_public_html.zip"
     with tempfile.TemporaryDirectory() as temp:
         snapshot = Path(temp) / "snapshot.json"
         subprocess.run([sys.executable, FRONTEND / "scripts/extract_wordpress_sql.py", dump, snapshot], check=True)

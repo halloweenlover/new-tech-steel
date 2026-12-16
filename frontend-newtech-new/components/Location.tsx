@@ -34,7 +34,7 @@ const LocationSection = () => {
             </h2>
           </div>
           <p className="lg:w-2/3 text-gray-500 font-medium text-sm leading-relaxed uppercase tracking-widest border-l-2 border-blue-500 pl-6 self-center">
-            From Sahibabad, Delhi NCR â€” NewTech Steelss' ISO 9001:2008 certified products reach 
+            From Sahibabad, Delhi NCR — NewTech Steelss' ISO 9001:2008 certified products reach
             industrial clients across Africa, South Asia, and the Middle East.
           </p>
         </div>

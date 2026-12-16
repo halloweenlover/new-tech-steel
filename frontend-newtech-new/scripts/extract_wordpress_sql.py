@@ -2,7 +2,7 @@ import json,re,sys
 from collections import Counter
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-src=Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'u698971952_gry3T.sql'
+src=Path(sys.argv[1]) if len(sys.argv)>1 else ROOT.parent/'u698971952_gry3T.sql'
 out=Path(sys.argv[2]) if len(sys.argv)>2 else ROOT/'frontend-newtech-new/data/wordpressSnapshot.json'
 sql=src.read_text(encoding='utf-8',errors='replace')
 wanted={'wp_posts','wp_postmeta','wp_terms','wp_term_taxonomy','wp_term_relationships','wp_yoast_indexable','wp_options'}

@@ -44,7 +44,7 @@ export default function BlogContent({ data }: { data: BlogContentData | null }) 
          <img src={getImageUrl(data.image)} alt={data.imageAlt ?? data.title} className="w-full h-full object-fill opacity-90" />
       </div>}
 
-      {/* ðŸ”¥ Structured Pure White Content Area */}
+      {/* 🔥 Structured Pure White Content Area */}
       <h2 className="sr-only">Article Content</h2>
    <div
   className="blog-content"

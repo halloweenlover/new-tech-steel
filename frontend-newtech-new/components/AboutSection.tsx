@@ -1,35 +1,16 @@
 ﻿"use client";
+import Image from "next/image";
 import legacyCompany from "@/data/legacyCompany.json";
-import React, { useState, useEffect, useCallback } from "react";
 import { motion, Variants } from "framer-motion";
 
-const carouselSlides = [
-  { src: "https://cpimg.tistatic.com/09372477/b/4/Zinc-Aluminium-Water-Tank.jpg", label: "Zinc Aluminium Water Tank" },
-  { src: "https://cpimg.tistatic.com/09372480/b/4/Steel-Overhead-Water-Tank.jpg", label: "Overhead Water Tank" },
-  { src: "https://cpimg.tistatic.com/09405478/b/4/Fire-Water-Tanks.jpg", label: "Fire Water Tank" },
-  { src: "https://cpimg.tistatic.com/09405488/b/4/Zinc-Aluminum-Liquid-Storage-Tank.jpg", label: "Liquid Storage Tank" },
-  { src: "https://cpimg.tistatic.com/09372479/b/4/500000L-Zinc-Aluminium-Water-Tank.jpg", label: "Industrial Water Tank" },
-
-  
+const projectPhotos = [
+  { src: "/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-24-at-12.28.00_efa759b3-1004x1024.jpg", label: "Zinc Aluminium Water Tank", width: 1004, height: 1024 },
+  { src: "/wp-content/uploads/2025/05/4-3.jpg", label: "Overhead Water Tank", width: 695, height: 709 },
+  { src: "/wp-content/uploads/2023/05/WhatsApp-Image-2023-05-09-at-12.21.47-PM.jpeg", label: "Liquid Storage Tank", width: 612, height: 408 },
+  { src: "/wp-content/uploads/2023/05/hopper_bottom_silos.jpg", label: "Grain Storage Silo", width: 852, height: 568 },
 ];
 
 const AboutSection = () => {
-  const [current, setCurrent] = useState(0);
-
-  const goTo = useCallback((n: number) => {
-    setCurrent((n + carouselSlides.length) % carouselSlides.length);
-  }, []);
-
-  useEffect(() => {
-    const t = setInterval(() => goTo(current + 1), 3200);
-    return () => clearInterval(t);
-  }, [current, goTo]);
-
-  // Get 3 visible slides starting from current
-  const visibleSlides = [0, 1, 2].map(
-    (offset) => carouselSlides[(current + offset) % carouselSlides.length]
-  );
-
   const slideFromLeft: Variants = {
     hidden: { opacity: 0, x: -80 },
     visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: "easeOut" } },
@@ -67,10 +48,10 @@ const AboutSection = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: false, amount: 0.8 }}
-              className="text-4xl md:text-4xl font-black uppercase leading-tight tracking-tighter text-black"
+              className="text-3xl md:text-3xl font-black uppercase leading-tight tracking-tighter text-black"
             >
-              Greetings From <br /> <span className="text-4xl md:text-3xl" >NewTech Steels </span> <br />
-              <span className="text-blue-500 text-3xl md:text-4xl"> Engineered Storage Solutions</span>
+              Greetings From <br /> <span className="text-3xl md:text-2xl" >NewTech Steels </span> <br />
+              <span className="text-blue-500 text-2xl md:text-3xl"> Engineered Storage Solutions</span>
             </motion.h2>
 
             <motion.div
@@ -108,8 +89,8 @@ const AboutSection = () => {
             {/* Stats Section */}
             {/* <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mt-12 border-t border-gray-100 pt-8">
               <div>
-                <h3 className="text-3xl font-black text-black">35+</h3>
-                <p className="text-blue-500 text-[10px] uppercase tracking-widest font-bold">Years Experience</p>
+                <h3 className="text-3xl font-black text-black">6+</h3>
+                <p className="text-blue-500 text-[10px] uppercase tracking-widest font-bold">Years of Team Experience</p>
               </div>
               <div>
                 <h3 className="text-3xl font-black text-black">36K</h3>
@@ -131,88 +112,38 @@ const AboutSection = () => {
           viewport={{ once: true }}
           className="mt-10 relative"
         >
-          <div className="grid grid-cols-12 gap-4">
-
-            {/* Main Large Image */}
-            <div className="col-span-12 md:col-span-7 overflow-hidden h-[300px] md:h-[450px]">
-              <img
-                src={legacyCompany.aboutImage}
-              alt="NewTech Steels company photo"
-                className="w-full h-full object-cover transition-all duration-700"
+          <div className="grid gap-3 lg:grid-cols-[1.28fr_1fr]">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-slate-100 lg:aspect-auto">
+              <Image
+                src="/wp-content/uploads/2025/06/IMG_1573.webp"
+                alt="Three NewTech Steels storage tanks installed side by side"
+                fill
+                sizes="(min-width: 1280px) 750px, (min-width: 1024px) 60vw, 100vw"
+                className="object-contain"
               />
             </div>
-
-            {/* Orange Block */}
-            <div className="col-span-12 md:col-span-5 bg-blue-500 flex flex-col justify-between h-[200px] md:h-[450px] p-5">
-
-              {/* Carousel â€” 3 boxes side by side, sits at top */}
-             <div className="flex flex-col gap-3">
-  <div className="flex flex-col gap-2">
-    {/* Row 1 */}
-    <div className="flex gap-2">
-      {visibleSlides.slice(0, Math.ceil(visibleSlides.length / 2)).map((slide, i) => (
-        <div
-          key={i}
-          className="flex-1 overflow-hidden"
-          style={{ height: "120px" }}
-        >
-          <img
-            src={slide.src}
-            alt={slide.label}
-            className="w-full h-full object-cover"
-          />
-        </div>
-      ))}
-    </div>
-
-    {/* Row 2 */}
-    <div className="flex gap-2">
-      {visibleSlides.slice(Math.ceil(visibleSlides.length / 2)).map((slide, i) => (
-        <div
-          key={i}
-          className="flex-1 overflow-hidden"
-          style={{ height: "160px" }}
-        >
-          <img
-            src={slide.src}
-            alt={slide.label}
-            className="w-full h-full object-cover"
-          />
-        </div>
-      ))}
-    </div>
-  </div>
-
-  {/* Dot indicators */}
-  {/* <div className="flex gap-2 justify-end">
-    {carouselSlides.map((_, i) => (
-      <button
-        key={i}
-        onClick={() => goTo(i)}
-        className={`w-2 h-2 rounded-full border-none transition-all duration-300 ${
-          i === current ? "bg-white scale-125" : "bg-white/40"
-        }`}
-        aria-label={`Go to slide ${i + 1}`}
-      />
-    ))}
-  </div> */}
-</div>
-
-              {/* Footer Text â€” sits at bottom */}
-              <div>
-                <h4 className="text-white text-2xl font-black uppercase leading-tight">
-                  Engineering <br /> In Every <br /> Tank.
-                </h4>
-                <div className="w-12 h-1 bg-white mt-3" />
-              </div>
-
+            <div className="grid grid-cols-2 gap-3">
+              {projectPhotos.map(({ src, label, width, height }) => (
+                <Image
+                  key={src}
+                  src={src}
+                  alt={label}
+                  width={width}
+                  height={height}
+                  sizes="(min-width: 1280px) 240px, (min-width: 1024px) 20vw, 50vw"
+                  className="h-auto w-full rounded-lg"
+                />
+              ))}
             </div>
           </div>
-
-          {/* Floating Badge */}
-          <div className="absolute -bottom-6 right-6 md:right-12 bg-[#0B2545] text-white p-6 hidden sm:block">
-            <p className="text-xs tracking-widest uppercase mb-1">NewTech Steels</p>
-            <p className="text-2xl font-black text-blue-500">BUILT TO LAST</p>
+          <div className="mt-3 flex flex-col overflow-hidden rounded-xl text-white sm:flex-row">
+            <h4 className="flex flex-1 items-center bg-blue-600 px-6 py-5 text-xl font-black uppercase leading-tight md:text-2xl">
+              Engineering in Every Tank.
+            </h4>
+            <div className="bg-[#0B2545] px-6 py-4 sm:text-right">
+              <p className="text-xs uppercase tracking-widest">NewTech Steels</p>
+              <p className="text-xl font-black text-blue-400">BUILT TO LAST</p>
+            </div>
           </div>
         </motion.div>
 

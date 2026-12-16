@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import ProductCard from "./ProductCard";
+import { productCategories } from "@/data/siteContent";
 import { motion } from "framer-motion";
 
 type CategoryBannerData = {
@@ -32,72 +33,49 @@ export default function ProductListingClient({
   category?: CategoryBannerData;
 }) {
 
-  const categoryName = category?.name || categorySlug.replace(/-/g, " ");
+  const categoryName = productCategories.find(({ slug }) => slug === categorySlug)?.name
+    || category?.name || categorySlug.replace(/-/g, " ");
   const desktopBanner =
     resolveAssetUrl(category?.banner?.desktop) ||
     resolveAssetUrl(category?.image) ||
-    "/banners/productpage-banner.webp";
+    "/wp-content/uploads/2025/06/TANK-BANNER.jpg";
   const mobileBanner =
     resolveAssetUrl(category?.banner?.mobile) ||
     resolveAssetUrl(category?.banner?.desktop) ||
     resolveAssetUrl(category?.image) ||
-    "/banners/productpage-banner.webp";
+    "/wp-content/uploads/2025/06/TANK-BANNER.jpg";
   const bannerHeight = category?.banner?.height?.trim() || "450px";
 
 
   return (
-    <main className="min-h-screen   pb-20  selection:bg-blue-500/30">
-      <div className="w-full relative overflow-hidden h-[min(450px,70svh)] min-h-[320px] md:h-[var(--category-banner-height)]" style={{ "--category-banner-height": bannerHeight } as React.CSSProperties}>
-        <picture>
+    <main className="min-h-screen bg-white pb-16 selection:bg-blue-500/30">
+      <header
+        className="relative isolate flex min-h-[320px] items-center overflow-hidden bg-[#0B2545] px-6 pb-12 pt-32 md:min-h-[var(--category-banner-height)] md:pt-40 lg:pt-48 lg:pb-16"
+        style={{ "--category-banner-height": bannerHeight } as React.CSSProperties}
+      >
+        <picture className="absolute inset-0 -z-20">
           <source media="(max-width: 767px)" srcSet={mobileBanner} />
-          <img
-            className="w-full h-full object-cover"
-            src={desktopBanner}
-            alt={`${categoryName} banner`}
-          />
+          <img className="h-full w-full object-cover" src={desktopBanner} alt="" />
         </picture>
-        <div className="absolute inset-0 bg-[#0B2545]/45" />
-
-        {/* Text Overlay */}
-        <div className="absolute inset-0 flex items-center justify-center">
-
-          <header className=" border-l-4 px-6 border-blue-500 pl-8">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <p className="text-blue-500 font-black tracking-[0.4em] uppercase text-[10px] mb-2 italic">
-                Premium Solutions
-              </p>
-              <h1 className="text-[clamp(2rem,8vw,5rem)] md:text-8xl font-black text-white uppercase italic tracking-tighter leading-[0.95] break-words">
-                {categoryName} <br />
-
-              </h1>
-            </motion.div>
-          </header>
-        </div>
-      </div>
-      <div className="max-w-7xl mx-auto">
-
-        {/* <header className="mb-16 mt-6 border-l-4 px-6 border-blue-500 pl-8">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <p className="text-blue-500 font-black tracking-[0.4em] uppercase text-[10px] mb-2 italic">
-              Premium Solutions
-            </p>
-            <h1 className="text-5xl md:text-8xl font-black text-white uppercase italic tracking-tighter leading-[0.8]">
-              {categoryName} <br />
-             
-            </h1>
-          </motion.div>
-        </header> */}
-
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071d38]/95 via-[#0B2545]/75 to-[#0B2545]/35" />
+        <div className="absolute inset-x-0 top-0 -z-10 h-48 bg-gradient-to-b from-[#071d38]/90 to-transparent" />
+        <motion.div
+          className="mx-auto w-full max-w-6xl"
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-blue-200">
+            <span className="h-0.5 w-9 bg-blue-400" /> Storage Solutions
+          </p>
+          <h1 className="max-w-4xl text-balance break-words text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-5xl">
+            {categoryName}
+          </h1>
+        </motion.div>
+      </header>
+      <div className="mx-auto max-w-6xl px-5 pt-10 sm:px-8 lg:pt-14 xl:px-0">
         <h2 className="sr-only">Products in {categoryName}</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <div className={initialProducts.length === 1 ? "block" : "grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"}>
           {initialProducts.length > 0 ? (
             initialProducts.map((item, index) => (
               <motion.div
@@ -106,7 +84,7 @@ export default function ProductListingClient({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
               >
-                <ProductCard product={item} />
+                <ProductCard product={item} featured={initialProducts.length === 1} />
               </motion.div>
             ))
           ) : (

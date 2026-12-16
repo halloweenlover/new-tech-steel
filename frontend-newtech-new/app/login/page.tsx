@@ -60,7 +60,7 @@ export default function LoginPage() {
         <div className="w-full lg:w-1/2 p-12 flex flex-col justify-center border-r border-white/5">
           <div className="mb-12">
             <h1 className="text-4xl font-extralight text-white mb-2">Log in</h1>
-            <p className="text-slate-400 text-sm tracking-wide uppercase">NewTech Steelss Admin Access</p>
+            <p className="text-slate-400 text-sm tracking-wide uppercase">NewTech Steels Admin Access</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-6">

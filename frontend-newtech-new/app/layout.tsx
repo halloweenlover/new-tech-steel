@@ -14,7 +14,7 @@ const organizationSchema = {
   telephone: "+91-9205066671",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "G 482â€“483 Phase II, MG Road, Masuri",
+    streetAddress: "G 482–483 Phase II, MG Road, Masuri",
     addressLocality: "Ghaziabad",
     addressRegion: "Uttar Pradesh",
     addressCountry: "IN",
@@ -42,7 +42,7 @@ const localBusinessSchema = {
   email: "info@newtechsteels.com",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "G 482â€“483 Phase II, MG Road, Masuri",
+    streetAddress: "G 482–483 Phase II, MG Road, Masuri",
     addressLocality: "Ghaziabad",
     addressRegion: "Uttar Pradesh",
     postalCode: "201015",

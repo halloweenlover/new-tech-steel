@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import legacyCompany from "@/data/legacyCompany.json";
 import React, { useState } from "react";
 import { motion, Variants } from "framer-motion";
@@ -36,8 +37,8 @@ const staggerContainer: Variants = {
 };
 
 const plants = [
-  { id: "01", name: "NewTech Steels Factory", address: "G 482â€“483, Phase II, MG Road, Masuri, Ghaziabad 201015", phone: "+91 92050 66671", img: legacyCompany.factoryImage },
-  { id: "02", name: "NewTech Steels Office", address: "8th Floor, Tower A, IThum Tower, 816, Sector 62, Noida, U.P. 201309", phone: "+91 92050 66656", img: "https://cpimg.tistatic.com/09372477/b/4/Zinc-Aluminium-Water-Tank.jpg" },
+  { id: "01", name: "NewTech Steels Factory", address: "G 482–483, Phase II, MG Road, Masuri, Ghaziabad 201015", phone: "+91 92050 66671", img: legacyCompany.factoryImage },
+  { id: "02", name: "NewTech Steels Office", address: "8th Floor, Tower A, IThum Tower, 816, Sector 62, Noida, U.P. 201309", phone: "+91 92050 66656", img: "/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-24-at-12.28.00_efa759b3-1004x1024.jpg" },
 ];
 
 export default function ContactClient() {
@@ -102,7 +103,7 @@ export default function ContactClient() {
       
       {/* --- HERO SECTION WITH VIDEO --- */}
       <section className="relative h-[60vh] md:h-[80vh] flex items-center text-white overflow-hidden">
-        <video 
+        <video poster={legacyCompany.aboutImage}
           autoPlay 
           muted 
           loop 
@@ -181,7 +182,7 @@ export default function ContactClient() {
                     <option value="grain-silo" className="bg-[#12395F]">Grain Storage Silo</option>
                     <option value="other" className="bg-[#12395F]">Other Storage Solution</option>
                 </select>
-                <div className="absolute right-2 top-4 pointer-events-none text-blue-500">â–¼</div>
+                <div className="absolute right-2 top-4 pointer-events-none text-blue-500">▼</div>
                 </div>
                 <div className="relative group">
                 <input type="text" value={form.quantity} onChange={(event) => setForm((current) => ({ ...current, quantity: event.target.value }))} className="w-full bg-transparent border-b border-white/20 p-3 outline-none focus:border-blue-500 transition-all peer" placeholder=" " />
@@ -209,9 +210,9 @@ export default function ContactClient() {
               <button type="submit" disabled={submitState === "saving"} className="w-full py-4 md:py-5 bg-blue-500 font-black uppercase tracking-[3px] text-sm hover:bg-white hover:text-black transition-all duration-500 flex items-center justify-center gap-4 group disabled:opacity-70 disabled:cursor-not-allowed">
                 Send Detailed Request <FaPaperPlane className="group-hover:translate-x-2 transition-transform" />
               </button>
-              <a href="/catalog.pdf" download target="_blank" rel="noreferrer noopener" className="w-full py-4 md:py-5 border border-blue-500 text-blue-500 font-black uppercase tracking-[3px] text-sm hover:bg-blue-500 hover:text-white transition-all duration-500 text-center">
-                Get Catalog
-              </a>
+              <Link href="/products/" className="w-full py-4 md:py-5 border border-blue-500 text-blue-500 font-black uppercase tracking-[3px] text-sm hover:bg-blue-500 hover:text-white transition-all duration-500 text-center">
+                View Products
+              </Link>
             </div>
             {submitState === "success" ? (
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-400">

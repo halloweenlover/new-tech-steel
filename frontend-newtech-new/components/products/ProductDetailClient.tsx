@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import ProductEnquiryModal from "../ProductEnquiryModal";
 
 
-const productImageFallback = "/banners/productpage-banner.webp";
+const productImageFallback = "/wp-content/uploads/2025/06/TANK-BANNER.jpg";
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 40 },
@@ -67,7 +67,7 @@ export default function ProductDetailClient({ product }: { product: ProductDetai
           padding-bottom: 8rem;
         }
 
-        /* â”€â”€ HERO BAND â”€â”€ */
+        /* ── HERO BAND ── */
         .pd-hero-band {
           border-top: 1px solid var(--rule);
           border-bottom: 1px solid var(--rule);
@@ -97,7 +97,7 @@ export default function ProductDetailClient({ product }: { product: ProductDetai
           padding: 0 2rem;
         }
 
-        /* â”€â”€ TWO-COL LAYOUT â”€â”€ */
+        /* ── TWO-COL LAYOUT ── */
         .pd-grid {
           display: grid;
           grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
@@ -109,7 +109,7 @@ export default function ProductDetailClient({ product }: { product: ProductDetai
           .pd-grid { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
         }
 
-        /* â”€â”€ LEFT STICKY COLUMN â”€â”€ */
+        /* ── LEFT STICKY COLUMN ── */
         .pd-left-sticky {
           position: sticky;
           top: 4rem;
@@ -138,15 +138,17 @@ export default function ProductDetailClient({ product }: { product: ProductDetai
         .pd-title {
           font-family: 'Cormorant Garamond', serif;
           font-weight: 700;
-          font-size: clamp(2.5rem, 5vw, 4.5rem);
-          line-height: 0.9;
+          font-size: clamp(1.375rem, 2vw, 1.875rem);
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 2;
+          overflow: hidden;
+          line-height: 1.12;
           letter-spacing: -0.02em;
+          text-wrap: balance;
+          overflow-wrap: anywhere;
           color: var(--forest);
-          margin-bottom: 2rem;
-        }
-        .pd-title em {
-          font-style: italic;
-          color: var(--accent);
+          margin-bottom: 1.5rem;
         }
 
         .pd-img-frame {
@@ -202,7 +204,7 @@ export default function ProductDetailClient({ product }: { product: ProductDetai
           transition: all 0.25s;
         }
 
-        /* â”€â”€ RIGHT SCROLL COLUMN â”€â”€ */
+        /* ── RIGHT SCROLL COLUMN ── */
         .pd-right-scroll {
            /* Normal flow, will scroll with page */
         }
@@ -329,15 +331,15 @@ export default function ProductDetailClient({ product }: { product: ProductDetai
           margin: 3.5rem 0;
         }
 
-        /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-           RESPONSIVE â€” TABLET  (â‰¤ 1024px)
-        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+        /* ═══════════════════════════════════════════
+           RESPONSIVE — TABLET  (≤ 1024px)
+        ════════════════════════════════════════════ */
         @media (max-width: 1024px) {
           .pd-root {
             padding-bottom: 5rem;
           }
 
-          /* Disable sticky on tablet â€” left col scrolls normally */
+          /* Disable sticky on tablet — left col scrolls normally */
           .pd-left-sticky {
             position: static;
           }
@@ -360,18 +362,16 @@ export default function ProductDetailClient({ product }: { product: ProductDetai
           }
         }
 
-        /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-           RESPONSIVE â€” MOBILE  (â‰¤ 768px)
-        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+        /* ═══════════════════════════════════════════
+           RESPONSIVE — MOBILE  (≤ 768px)
+        ════════════════════════════════════════════ */
         @media (max-width: 768px) {
           .pd-root {
             padding-bottom: 4rem;
           }
 
-          /* Hero band â€” shorter on mobile */
+          /* Hero band — shorter on mobile */
           .pd-hero-band {
-            height: 120px !important;
-            padding-top: 0 !important;
             margin-bottom: 2rem;
           }
 
@@ -401,7 +401,7 @@ export default function ProductDetailClient({ product }: { product: ProductDetai
           }
 
           .pd-title {
-            font-size: clamp(2rem, 8vw, 3rem);
+            font-size: clamp(1.25rem, 4vw, 1.75rem);
             margin-bottom: 1.5rem;
           }
 
@@ -466,13 +466,10 @@ export default function ProductDetailClient({ product }: { product: ProductDetai
           }
         }
 
-        /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-           RESPONSIVE â€” SMALL MOBILE  (â‰¤ 480px)
-        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+        /* ═══════════════════════════════════════════
+           RESPONSIVE — SMALL MOBILE  (≤ 480px)
+        ════════════════════════════════════════════ */
         @media (max-width: 480px) {
-          .pd-hero-band {
-            height: 80px !important;
-          }
 
           .pd-marquee span {
             font-size: 0.55rem;
@@ -484,8 +481,7 @@ export default function ProductDetailClient({ product }: { product: ProductDetai
           }
 
           .pd-title {
-            font-size: clamp(1.75rem, 9vw, 2.5rem);
-            line-height: 1;
+            font-size: clamp(1.125rem, 5vw, 1.375rem);
           }
 
           .pd-eyebrow-text {
@@ -525,8 +521,8 @@ export default function ProductDetailClient({ product }: { product: ProductDetai
 
       <div className="pd-root">
         {/* Marquee band */}
-        <div className="pd-hero-band h-[230px] flex items-center bg-[#0B2545]">
-          <div className="pd-marquee" aria-hidden>
+        <div className="pd-hero-band flex items-center bg-[#0B2545] pt-20 md:pt-[100px] lg:pt-[145px]">
+          <div className="pd-marquee items-center h-14 lg:h-20" aria-hidden>
             {[...Array(8)].map((_, i) => (
               <span className="text-blue-500" key={i}>
                 {product.name} &nbsp;&middot;&nbsp; {product.category?.name || "Industrial"} &nbsp;&middot;&nbsp; Precision Engineered
@@ -538,19 +534,17 @@ export default function ProductDetailClient({ product }: { product: ProductDetai
         <div className="pd-wrap">
           <div className="pd-grid">
             
-            {/* â”€â”€ LEFT COLUMN: FIXED/STICKY â”€â”€ */}
+            {/* ── LEFT COLUMN: FIXED/STICKY ── */}
             <div className="pd-left-sticky">
               <motion.div className="pd-eyebrow" {...fadeUp(0.1)}>
                 <div className="pd-eyebrow-line" />
                 <span className="pd-eyebrow-text">
-                  {product.category?.name || "Industrial"} / Product Detail
+                  {product.category?.name && product.category.name !== product.name ? product.category.name + " / " : ""}Product Detail
                 </span>
               </motion.div>
 
-              <motion.h1 className="pd-title" {...fadeUp(0.2)}>
-                {(product.name || "").split(" ").map((word: string, i: number) =>
-                  i % 3 === 2 ? <em key={i}>{word} </em> : `${word} `
-                )}
+              <motion.h1 className="pd-title" title={product.name} {...fadeUp(0.2)}>
+                {product.name}
               </motion.h1>
 
               <motion.div className="pd-img-frame" {...fadeLeft(0.3)}>
@@ -583,7 +577,7 @@ export default function ProductDetailClient({ product }: { product: ProductDetai
               )}
             </div>
 
-            {/* â”€â”€ RIGHT COLUMN: SCROLLABLE â”€â”€ */}
+            {/* ── RIGHT COLUMN: SCROLLABLE ── */}
             <div className="pd-right-scroll">
               <motion.p className="pd-shortdesc" {...fadeUp(0.3)}>
                 {product.shortDescription || product.shortDesc}
@@ -621,7 +615,7 @@ export default function ProductDetailClient({ product }: { product: ProductDetai
                       >
                         <div className="pd-spec-header">
                           <span className="pd-spec-key">{key}</span>
-                          <span className={`pd-spec-arrow ${activeSpec === i ? "open" : ""}`}>â€º</span>
+                          <span className={`pd-spec-arrow ${activeSpec === i ? "open" : ""}`}>›</span>
                         </div>
                         <AnimatePresence initial={false}>
                           {activeSpec === i && (
@@ -642,19 +636,19 @@ export default function ProductDetailClient({ product }: { product: ProductDetai
               )}
 
               {/* CTA Section */}
-             {/* Modal â€” component ke andar, pd-root ke upar */}
+             {/* Modal — component ke andar, pd-root ke upar */}
 <ProductEnquiryModal
   product={product}
   isOpen={isModalOpen}
   onClose={() => setIsModalOpen(false)}
 />
 
-{/* Button â€” design bilkul same, sirf onClick add hua */}
+{/* Button — design bilkul same, sirf onClick add hua */}
 <motion.div className="pd-cta-wrap" {...fadeUp(0.5)}>
   <div className="pd-cta-bg" />
   <button
     className="pd-cta-btn"
-    onClick={() => setIsModalOpen(true)} // âœ… sirf yeh line add karo
+    onClick={() => setIsModalOpen(true)} // ✅ sirf yeh line add karo
   >
     Request a Professional Quote
   </button>
@@ -663,7 +657,7 @@ export default function ProductDetailClient({ product }: { product: ProductDetai
               <div className="pd-footnote">
                 <div className="pd-footnote-dot" />
                 <span className="pd-footnote-text">
-                  All quotes are tailored â€” response within 24 hours
+                  All quotes are tailored — response within 24 hours
                 </span>
               </div>
             </div>

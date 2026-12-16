@@ -62,7 +62,7 @@ const UnitsSection = () => {
                     {/* Hover indicator arrow */}
                     <a href={unit.mapLink} target="_blank" className="opacity-0 group-hover:opacity-100 transition-opacity translate-x-4 group-hover:translate-x-0 duration-500">
                        <span className="text-white text-xs font-bold tracking-widest uppercase flex items-center gap-2">
-                         Open Map â†—
+                         Open Map ↗
                        </span>
                     </a>
                   </div>

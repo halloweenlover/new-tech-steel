@@ -13,7 +13,25 @@ import "swiper/css/pagination";
 
 import { blogCards } from "@/data/legacyCards";
 
-const blogs = blogCards.slice(0, 3);
+const insightCovers: Record<string, { image: string; imageAlt: string }> = {
+  "reliable-zinc-aluminium-water-tank-manufacturer-services": {
+    "image": "/wp-content/uploads/2026/07/Vadodara-\u2013-250-KL-Fire-Fighting-Water-Storage-Tank--1024x683.jpg",
+    "imageAlt": "NewTech Steels cylindrical storage tanks at sunset"
+  },
+  "long-term-storage-benefits-of-overhead-water-tank-systems": {
+    "image": "/wp-content/uploads/2026/07/Chennai-\u2013-20-KL-Elevated-Terrace-Water-Supply-Tank-1024x683.jpg",
+    "imageAlt": "Overhead water tanks on a blue steel platform in Chennai"
+  },
+  "dm-water-tank-for-safe-and-reliable-water-management-solutions": {
+    "image": "/wp-content/uploads/2023/04/DM-Water-Plant-2.jpg",
+    "imageAlt": "Storage tanks and pipework at a demineralised water plant"
+  }
+};
+
+const blogs = blogCards.slice(0, 3).map(post => ({
+  ...post,
+  ...insightCovers[post.slug],
+}));
 
 const BlogSlider = () => {
 
@@ -30,7 +48,7 @@ const BlogSlider = () => {
             transition={{ duration: 0.8 }}
           >
             <p className="text-blue-500 font-bold text-[10px] tracking-[4px] uppercase mb-2">Industry News</p>
-            <h2 className="text-4xl md:text-5xl font-black uppercase text-black leading-[0.9] tracking-tighter">
+            <h2 className="text-3xl md:text-4xl font-black uppercase text-black leading-[0.9] tracking-tighter">
               Latest <span className="text-blue-500">Insights</span>
             </h2>
           </motion.div>
@@ -74,13 +92,13 @@ const BlogSlider = () => {
             {blogs.map((post) => {
               return (
                 <SwiperSlide key={post._id}>
-                  <div className="group bg-gray-50 border border-gray-100 hover:border-blue-500 transition-all duration-500 h-[420px] flex flex-col">
+                  <div className="group bg-gray-50 border border-gray-100 hover:border-blue-500 transition-all duration-500 min-h-[420px] flex flex-col">
                     {/* Image Part */}
-                    <div className="relative h-[200px] overflow-hidden">
+                    <div className="relative h-[200px] shrink-0 overflow-hidden">
                       <img
                         src={post.image}
                         alt={post.imageAlt}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute bottom-0 left-0 bg-blue-500 text-white text-[10px] font-bold px-3 py-1.5 uppercase tracking-widest">
                         {new Date(post.customDate || post.createdAt).toLocaleDateString()}

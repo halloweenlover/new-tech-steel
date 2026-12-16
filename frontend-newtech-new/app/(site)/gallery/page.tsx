@@ -7,7 +7,7 @@ const factoryGallery = [
     id: "01",
     name: "Zinc Aluminium Water Tanks",
     location: "Ghaziabad, Uttar Pradesh",
-    image: "https://cpimg.tistatic.com/09372477/b/4/Zinc-Aluminium-Water-Tank.jpg",
+    image: "/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-24-at-12.28.00_efa759b3-1004x1024.jpg",
     accent: "from-blue-500 via-blue-400 to-blue-200",
     summary:
       "Bolted panel tanks designed for dependable water storage across industrial and infrastructure applications.",
@@ -17,7 +17,7 @@ const factoryGallery = [
     id: "02",
     name: "Overhead Water Tanks",
     location: "NewTech Steels Storage Solutions",
-    image: "https://cpimg.tistatic.com/09372480/b/4/Steel-Overhead-Water-Tank.jpg",
+    image: "/wp-content/uploads/2025/05/4-3.jpg",
     accent: "from-blue-400 via-blue-400 to-slate-200",
     summary:
       "Elevated storage systems planned around site conditions, capacity requirements and water supply needs.",
@@ -27,7 +27,7 @@ const factoryGallery = [
     id: "03",
     name: "Industrial Fire Water Tanks",
     location: "Fire Protection Applications",
-    image: "https://cpimg.tistatic.com/09405478/b/4/Fire-Water-Tanks.jpg",
+    image: "/wp-content/uploads/2025/05/Industrial-Fire-Water-Tank-post-1004x1024.webp",
     accent: "from-blue-500 via-blue-400 to-zinc-200",
     summary:
       "Dedicated storage solutions planned to support fire protection systems at industrial and commercial sites.",
@@ -37,7 +37,7 @@ const factoryGallery = [
     id: "04",
     name: "Liquid Storage Tanks",
     location: "Industrial Process Applications",
-    image: "https://cpimg.tistatic.com/09405488/b/4/Zinc-Aluminum-Liquid-Storage-Tank.jpg",
+    image: "/wp-content/uploads/2023/05/WhatsApp-Image-2023-05-09-at-12.21.47-PM.jpeg",
     accent: "from-blue-300 via-blue-400 to-stone-200",
     summary:
       "Configurable storage systems for treated water and suitable industrial liquid applications.",
@@ -47,7 +47,7 @@ const factoryGallery = [
     id: "05",
     name: "Grain Storage Silos",
     location: "Agricultural Storage Applications",
-    image: "https://cpimg.tistatic.com/09372479/b/4/500000L-Zinc-Aluminium-Water-Tank.jpg",
+    image: "/wp-content/uploads/2023/05/hopper_bottom_silos.jpg",
     accent: "from-blue-500 via-blue-300 to-white",
     summary:
       "Silo storage systems designed to serve short-term and long-term grain storage requirements.",
@@ -76,7 +76,7 @@ export default function GalleryPage() {
     <main className="bg-[#0B2545] text-white overflow-hidden">
       <section className="relative isolate min-h-[88vh] flex items-end">
         <Image
-          src="/about-img/factory-img.jpg"
+          src="/wp-content/uploads/2024/02/DPS-Tank.jpg"
           alt="NewTech Steels storage tank installation"
           fill
           priority
@@ -222,8 +222,10 @@ export default function GalleryPage() {
                   index === 0 || index === 5 ? "md:col-span-2 md:row-span-2" : ""
                 }`}
               >
-                <img
-                  src={image.src}
+                <Image
+                  fill
+                  sizes="(max-width: 767px) 50vw, 33vw"
+                  src={image.href || image.src}
                   alt={image.alt}
                   loading="lazy"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"

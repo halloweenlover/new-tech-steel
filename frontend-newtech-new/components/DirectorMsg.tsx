@@ -52,10 +52,10 @@ const DirectorMessageH = () => {
           </p>
         </motion.div>
 
-        {/* â”€â”€ 3-col: Founder | Content | Director â”€â”€ */}
+        {/* ── 3-col: Founder | Content | Director ── */}
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.7fr_1fr] gap-6 lg:gap-8 items-center">
 
-          {/* COL 1 â€” Founder */}
+          {/* COL 1 — Founder */}
           <motion.div
             variants={slideLeft}
             initial="hidden"
@@ -85,7 +85,7 @@ const DirectorMessageH = () => {
             </div>
           </motion.div>
 
-          {/* COL 2 â€” Content */}
+          {/* COL 2 — Content */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
@@ -93,8 +93,8 @@ const DirectorMessageH = () => {
             viewport={{ once: false, amount: 0.3 }}
             className="order-1 lg:order-2 flex flex-col"
           >
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black uppercase leading-none tracking-tighter text-black">
-              Director's <br /> Message
+            <h2 className="whitespace-nowrap text-[min(6.5vw,24px)] sm:text-3xl lg:text-[min(3vw,36px)] font-black uppercase leading-none tracking-tighter text-black">
+              Director&apos;s Message
             </h2>
             <p className="text-blue-500 text-base font-black italic mt-2 mb-4 leading-snug">
               "To Evolve is to Last Forever"
@@ -157,7 +157,7 @@ const DirectorMessageH = () => {
             </div> */}
           </motion.div>
 
-          {/* COL 3 â€” Director */}
+          {/* COL 3 — Director */}
           <motion.div
             variants={slideRight}
             initial="hidden"

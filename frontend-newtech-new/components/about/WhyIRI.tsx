@@ -33,7 +33,7 @@ const WhyIRI = () => {
           >
             <div className="relative rounded-sm overflow-hidden shadow-2xl">
               <Image 
-                src="https://cpimg.tistatic.com/09405478/b/4/Fire-Water-Tanks.jpg"
+                src="/wp-content/uploads/2025/05/Industrial-Fire-Water-Tank-post-1004x1024.webp"
                 alt="NewTech Steels fire water storage tank"
                 width={600}
                 height={700}

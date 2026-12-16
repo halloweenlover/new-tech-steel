@@ -51,7 +51,7 @@ const WhyChooseUs = () => {
             className="lg:w-1/2"
           >
             <p className="text-blue-500 font-bold text-[10px] tracking-[4px] uppercase mb-4">Core Values</p>
-            <h2 className="text-5xl md:text-6xl font-black uppercase tracking-tighter leading-none">
+            <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tighter leading-none">
               Why <span className="text-blue-500">Choose</span> Us?
             </h2>
           </motion.div>

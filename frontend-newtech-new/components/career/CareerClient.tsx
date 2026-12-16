@@ -373,7 +373,7 @@ export default function CareerClient() {
                   />
 
                   <div className="relative z-10">
-                    <span className="text-[9px] font-bold text-blue-500 uppercase tracking-widest">{job.location} â€¢ {job.type}</span>
+                    <span className="text-[9px] font-bold text-blue-500 uppercase tracking-widest">{job.location} • {job.type}</span>
                     <h4 className="text-base font-black uppercase tracking-tight group-hover:text-white">{job.role}</h4>
                   </div>
                   <FaArrowRight className="text-blue-500 opacity-0 group-hover:opacity-100 group-hover:translate-x-2 transition-all relative z-10" />

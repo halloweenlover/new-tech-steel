@@ -66,7 +66,7 @@ export default function ProductEnquiryModal({ product, isOpen, onClose }: Enquir
     }
 
     setLoading(true);
-    // â”€â”€ Replace with your actual API call â”€â”€
+    // ── Replace with your actual API call ──
     setError("");
     setCaptchaError("");
     try {
@@ -214,7 +214,7 @@ export default function ProductEnquiryModal({ product, isOpen, onClose }: Enquir
         }
         .enq-req { color: var(--accent); }
 
-        /* â”€â”€ Read-only product name field â”€â”€ */
+        /* ── Read-only product name field ── */
         .enq-product-field {
           background: var(--paper);
           border: 1px solid var(--rule);
@@ -395,7 +395,7 @@ export default function ProductEnquiryModal({ product, isOpen, onClose }: Enquir
 
                   <form className="enq-form" onSubmit={handleSubmit}>
 
-                    {/* â”€â”€ AUTO-FILLED PRODUCT NAME â”€â”€ */}
+                    {/* ── AUTO-FILLED PRODUCT NAME ── */}
                     <div className="enq-field">
                       <label className="enq-label">Product</label>
                       <div className="enq-product-field">
@@ -503,7 +503,7 @@ export default function ProductEnquiryModal({ product, isOpen, onClose }: Enquir
                             <span className="enq-dot" />
                           </span>
                         ) : (
-                          "Send Enquiry â†’"
+                          "Send Enquiry →"
                         )}
                       </button>
                     </div>
@@ -511,7 +511,7 @@ export default function ProductEnquiryModal({ product, isOpen, onClose }: Enquir
                     <div className="enq-footnote">
                       <div className="enq-footnote-dot" />
                       <span className="enq-footnote-text">
-                        We respond within 24 hours Â· All enquiries are confidential
+                        We respond within 24 hours · All enquiries are confidential
                       </span>
                     </div>
                     {error ? (

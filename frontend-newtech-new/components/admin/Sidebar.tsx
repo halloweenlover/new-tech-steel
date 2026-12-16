@@ -80,7 +80,7 @@ export default function Sidebar() {
         </div>
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-slate-400 dark:text-slate-500">
-            NewTech Steelss
+            NewTech Steels
           </p>
           <h1 className="text-lg font-semibold text-slate-900 dark:text-white">Admin Panel</h1>
         </div>

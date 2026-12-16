@@ -3,7 +3,7 @@ const nodemailer = require("nodemailer");
 const SALES_EMAIL = process.env.SALES_EMAIL || "sales@newtechsteels.com";
 const FROM_EMAIL =
   process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER || SALES_EMAIL;
-const FROM_NAME = process.env.SMTP_FROM_NAME || "NewTech Steelss";
+const FROM_NAME = process.env.SMTP_FROM_NAME || "NewTech Steels";
 
 let transporter;
 
@@ -93,14 +93,14 @@ async function sendAdminNotification(enquiry) {
     from: `"${FROM_NAME}" <${FROM_EMAIL}>`,
     to: SALES_EMAIL,
     replyTo: enquiry.email || undefined,
-    subject: `[NewTech Steelss] ${enquiry.formName} submission from ${enquiry.name || "Website Visitor"}`,
+    subject: `[NewTech Steels] ${enquiry.formName} submission from ${enquiry.name || "Website Visitor"}`,
     text: Object.entries(payload)
       .map(([label, value]) => `${label}: ${formatValue(value)}`)
       .join("\n"),
     html: `
       <div style="font-family:Arial,sans-serif;color:#111827;">
         <h2 style="margin-bottom:8px;">New Website Form Submission</h2>
-        <p style="margin-top:0;color:#4b5563;">A new submission was received on the NewTech Steelss website.</p>
+        <p style="margin-top:0;color:#4b5563;">A new submission was received on the NewTech Steels website.</p>
         <table style="border-collapse:collapse;width:100%;max-width:760px;">
           ${buildRows(payload)}
         </table>
@@ -125,25 +125,25 @@ async function sendAutoResponder(enquiry) {
   await mailer.sendMail({
     from: `"${FROM_NAME}" <${FROM_EMAIL}>`,
     to: enquiry.email,
-    subject: "Thank you for contacting NewTech Steelss",
+    subject: "Thank you for contacting NewTech Steels",
     text: [
       `Hello ${enquiry.name || "there"},`,
       "",
-      "Thank you for contacting NewTech Steelss.",
+      "Thank you for contacting NewTech Steels.",
       `We have received your ${enquiry.formName.toLowerCase()} and our team will review it shortly.`,
       "If your request needs urgent attention, you can also reply to this email.",
       "",
       "Regards,",
-      "NewTech Steelss Sales Team",
+      "NewTech Steels Sales Team",
       SALES_EMAIL,
     ].join("\n"),
     html: `
       <div style="font-family:Arial,sans-serif;color:#111827;line-height:1.6;">
-        <h2 style="margin-bottom:8px;">Thank you for contacting NewTech Steelss</h2>
+        <h2 style="margin-bottom:8px;">Thank you for contacting NewTech Steels</h2>
         <p>Hello ${escapeHtml(enquiry.name || "there")},</p>
         <p>We have received your <strong>${escapeHtml(enquiry.formName.toLowerCase())}</strong> and our team will review it shortly.</p>
         <p>If your request needs urgent attention, you can reply to this email and our sales team will get back to you.</p>
-        <p style="margin-top:24px;">Regards,<br />NewTech Steelss Sales Team<br />${escapeHtml(SALES_EMAIL)}</p>
+        <p style="margin-top:24px;">Regards,<br />NewTech Steels Sales Team<br />${escapeHtml(SALES_EMAIL)}</p>
       </div>
     `,
   });

@@ -2,6 +2,7 @@
 import legacyCompany from "@/data/legacyCompany.json";
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useInView, useMotionValue, useTransform, animate } from "framer-motion";
+import { FaMinus, FaPlus } from "react-icons/fa";
 import Image from "next/image";
 
 // Fix: count animation function change kiya gaya hai
@@ -34,7 +35,7 @@ const stats = [
   { label: "Industries Served", value: "8" },
   { label: "Project Stages", value: "4" },
   { label: "Office & Factory", value: "2" },
-  { label: "Chemical pH Range", value: "3â€“12" },
+  { label: "Chemical pH Range", value: "3–12" },
 ];
 
 const Philosophy = () => {
@@ -70,7 +71,7 @@ const Philosophy = () => {
             {/* Mission */}
             <div className="cursor-pointer group" onClick={() => setActiveTab("mission")}>
               <h3 className={`uppercase tracking-[2px] text-xs sm:text-sm font-black flex items-center gap-4 transition-colors ${activeTab === "mission" ? "text-blue-500" : "text-white/50 group-hover:text-white"}`}>
-                <span className="text-lg">{activeTab === "mission" ? "â€”" : "+"}</span> Our Mission
+                <span aria-hidden="true" className="shrink-0 text-sm">{activeTab === "mission" ? <FaMinus /> : <FaPlus />}</span> Our Mission
               </h3>
               <AnimatePresence>
                 {activeTab === "mission" && (
@@ -91,7 +92,7 @@ const Philosophy = () => {
             {/* Vision */}
             <div className="cursor-pointer group" onClick={() => setActiveTab("vision")}>
               <h3 className={`uppercase tracking-[2px] text-xs sm:text-sm font-black flex items-center gap-4 transition-colors ${activeTab === "vision" ? "text-blue-500" : "text-white/50 group-hover:text-white"}`}>
-                <span className="text-lg">{activeTab === "vision" ? "â€”" : "+"}</span> Our Vision
+                <span aria-hidden="true" className="shrink-0 text-sm">{activeTab === "vision" ? <FaMinus /> : <FaPlus />}</span> Our Vision
               </h3>
               <AnimatePresence>
                 {activeTab === "vision" && (

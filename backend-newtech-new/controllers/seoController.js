@@ -69,11 +69,11 @@ async function getSettings() {
   let settings = await SeoSettings.findOne();
   if (!settings) {
     settings = await SeoSettings.create({
-      defaultMetaTitle: "NewTech Steelss | Industrial Rollers & Coatings",
+      defaultMetaTitle: "NewTech Steels | Storage Tanks & Silos",
       defaultMetaDescription:
-        "NewTech Steelss manufactures industrial roller systems with dependable quality and support.",
-      defaultKeywords: "industrial roller, rubber roller, polyurethane roller",
-      websiteName: "NewTech Steelss",
+        "NewTech Steels manufactures industrial storage tanks and silos with dependable quality and support.",
+      defaultKeywords: "steel water tanks, liquid storage tanks, silos",
+      websiteName: "NewTech Steels",
       metaTitleFormat: "{Page Title} | {Site Name}",
       defaultMetaAuthor: "",
       defaultMetaPublisher: "",
@@ -81,7 +81,7 @@ async function getSettings() {
       defaultRobots: "index,follow",
       defaultThemeColor: "",
       defaultOgImage: "",
-      defaultOgSiteName: "NewTech Steelss",
+      defaultOgSiteName: "NewTech Steels",
       defaultOgLocale: "en_IN",
       defaultTwitterSite: "",
       defaultTwitterCreator: "",
@@ -100,7 +100,7 @@ async function getSettings() {
       siteUrl: canonicalSiteUrl,
       googleVerification: "",
       schemaType: "Organization",
-      organizationName: "NewTech Steelss",
+      organizationName: "NewTech Steels",
       organizationUrl: canonicalSiteUrl,
       robotsDefault: "index, follow",
       navbarProductDropdownLimit: 8,
@@ -169,7 +169,7 @@ function mergeSeo(definition, entry, settings) {
   const metaTitle =
     entry?.metaTitle ||
     (definition.entityType === "static"
-      ? `${definition.name} | NewTech Steelss`
+      ? `${definition.name} | NewTech Steels`
       : "");
   const metaDescription = entry?.metaDescription || "";
   const canonicalUrl =

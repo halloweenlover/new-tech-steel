@@ -3,9 +3,9 @@ import legacyCompany from "@/data/legacyCompany.json";
 import React from "react";
 import { motion, Variants } from "framer-motion";
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+/* ─────────────────────────────────────────────
    DATA
-â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+───────────────────────────────────────────── */
 const pillars = [
   {
     tag: "Our Mission",
@@ -37,9 +37,9 @@ const pillars = [
   },
 ];
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+/* ─────────────────────────────────────────────
    ANIMATION VARIANTS
-â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+───────────────────────────────────────────── */
 const slideFromLeft: Variants = {
   hidden: { opacity: 0, x: -60 },
   visible: { opacity: 1, x: 0, transition: { duration: 0.7, ease: "easeOut" } },
@@ -57,9 +57,9 @@ const fadeInUp: Variants = {
   }),
 };
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+/* ─────────────────────────────────────────────
    MAIN EXPORT
-â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+───────────────────────────────────────────── */
 const MissionVision = () => {
   return (
     <section className="pt-12 sm:pt-16 lg:pt-10 pb-12 sm:pb-16 lg:pb-10 bg-white overflow-hidden">
@@ -82,9 +82,9 @@ const MissionVision = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: false, amount: 0.6 }}
-              className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase leading-tight tracking-tighter text-black"
+              className="whitespace-nowrap text-[min(7vw,24px)] sm:text-3xl lg:text-4xl font-black uppercase leading-tight tracking-tighter text-black"
             >
-              Mission <br /> & Vision
+              Mission &amp; Vision
             </motion.h2>
             <motion.div
               className="h-1 bg-blue-500 mt-5"
@@ -149,7 +149,7 @@ const MissionVision = () => {
                   NewTech Steels
                 </span>
                 <span className={`text-[10px] uppercase tracking-widest font-bold ${i === 0 ? "text-blue-500" : "text-black"}`}>
-                  On-Time Delivery â†’
+                  On-Time Delivery →
                 </span>
               </div>
             </motion.div>

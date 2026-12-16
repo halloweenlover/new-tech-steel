@@ -6,7 +6,7 @@ import shutil
 from pathlib import Path
 
 FRONTEND = Path(__file__).resolve().parents[1]
-SOURCE = FRONTEND.parent / "newtechold"
+SOURCE = FRONTEND.parent / "newtechol-backup"
 UPLOADS = Path("wp-content/uploads")
 PUBLIC = FRONTEND / "public"
 SUPPORTED = {".png", ".jpeg", ".jpg", ".webp", ".gif", ".avif", ".mp4", ".webm", ".pdf"}
@@ -23,7 +23,7 @@ def main():
                 or re.search(r"-\d+x\d+\.|\.bv\.|\.(?:jpg|jpeg|png)\.webp$", source.name, re.I)):
             continue
         target = PUBLIC / source.relative_to(SOURCE)
-        if not target.exists():
+        if not target.exists() or target.stat().st_size != source.stat().st_size:
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
             count += 1
@@ -48,13 +48,13 @@ def main():
         "technology": [text.replace("\u00e2\u201c\u2021", "\u24c7").replace("\u00c2", "") for text in paragraphs(technology)],
         "values": [html.unescape(re.sub(r"<[^>]+>", "", text)).replace("\ufffd", "\u2019")
                    for text in re.findall(r"<li>(.*?)</li>", values, re.S)],
-        "factoryImage": "/wp-content/uploads/2023/05/WhatsApp-Image-2023-05-22-at-12.41.47-PM.jpeg",
+        "factoryImage": "/wp-content/uploads/2024/02/DPS-Tank.jpg",
         "additionalVideo": "/wp-content/uploads/2025/10/WhatsApp-Video-2025-10-11-at-3.36.17-PM.mp4",
         "contactIntro": contacts[0],
         "founderImage": "/wp-content/uploads/2025/07/AT.webp",
         "directorImage": "/wp-content/uploads/2025/07/PK.webp",
-        "desktopVideo": "/wp-content/uploads/2025/10/new-tech-25-9-25-1.mp4",
-        "mobileVideo": "/wp-content/uploads/2025/05/newtech-video.mp4",
+        "desktopVideo": "/wp-content/uploads/2025/05/newtech-video.mp4",
+        "mobileVideo": "/wp-content/uploads/2025/10/new-tech-25-9-25-1.mp4",
         "contactVideo": "/wp-content/uploads/2024/01/NEW-TECH-STEELS.mp4",
         "partners": logos,
     }

@@ -28,7 +28,7 @@ if (!mongoURI) {
 
 mongoose
   .connect(mongoURI)
-  .then(() => console.log("NewTech Steelss DB Connected Successfully"))
+  .then(() => console.log("NewTech Steels DB Connected Successfully"))
   .catch((err) => {
     console.error("MongoDB Connection Failed:", err.message);
   });
@@ -42,7 +42,7 @@ app.use("/api/seo", seoRoutes);
 app.use("/api/navbar", navbarDropdownRoutes);
 
 app.get("/", (req, res) => {
-  res.send("NewTech Steelss Backend API is Running...");
+  res.send("NewTech Steels Backend API is Running...");
 });
 
 app.use((req, res, next) => {
